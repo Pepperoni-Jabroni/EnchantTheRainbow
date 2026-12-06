@@ -24,12 +24,12 @@
   "mixins": [
     "enchant_the_rainbow.mixins.json"
   ],
-  "accessWidener": "enchant_the_rainbow.accesswidener",
+  "accessWidener": "enchant_the_rainbow.classtweaker",
 
   "depends": {
-    "fabricloader": ">=0.15.9",
-    "fabric": "*",
-    "minecraft": "~1.20",
-    "java": ">=17"
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
   }
 }

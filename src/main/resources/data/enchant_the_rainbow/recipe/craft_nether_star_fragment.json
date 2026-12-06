@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:nether_star"
+  ],
+  "result": {
+    "id": "enchant_the_rainbow:nether_star_fragment",
+    "count": 4
+  }
+}
