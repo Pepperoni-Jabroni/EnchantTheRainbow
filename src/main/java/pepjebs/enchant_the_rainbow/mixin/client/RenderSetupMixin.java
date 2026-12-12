@@ -10,7 +10,7 @@ import pepjebs.enchant_the_rainbow.client.GlintRendering;
 @Mixin(RenderSetup.class)
 public class RenderSetupMixin {
     @ModifyArg(method = "prepareTextures", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/renderer/texture/TextureManager;getTexture(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/AbstractTexture;"))
+            target = "Lnet/minecraft/client/renderer/texture/TextureManager;getTexture(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/TextureHandle;"))
     private Identifier enchantTheRainbow$swapGlintTexture(Identifier texture) {
         return GlintRendering.swapGlintTexture(texture);
     }

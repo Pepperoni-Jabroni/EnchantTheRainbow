@@ -15,20 +15,20 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pepjebs.enchant_the_rainbow.client.GlintRendering;
 import pepjebs.enchant_the_rainbow.core.GlintColors;
 
 /** Armor, elytra, horse and wolf armor all render through here. */
 @Mixin(EquipmentLayerRenderer.class)
 public class EquipmentLayerRendererMixin {
-    private static final String RENDER_LAYERS = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V";
+    private static final String RENDER_LAYERS = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I";
 
     @Inject(method = RENDER_LAYERS, at = @At("HEAD"))
     private void enchantTheRainbow$pushColor(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> asset,
                                              Model<?> model, Object state, ItemStack stack, PoseStack poseStack,
                                              SubmitNodeCollector collector, int light, Identifier texture,
-                                             int outline, int order, CallbackInfo ci) {
+                                             int outline, int order, CallbackInfoReturnable<Integer> ci) {
         GlintRendering.SUBMITTING.push(GlintColors.id(stack));
     }
 
@@ -36,7 +36,7 @@ public class EquipmentLayerRendererMixin {
     private void enchantTheRainbow$popColor(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> asset,
                                             Model<?> model, Object state, ItemStack stack, PoseStack poseStack,
                                             SubmitNodeCollector collector, int light, Identifier texture,
-                                            int outline, int order, CallbackInfo ci) {
+                                            int outline, int order, CallbackInfoReturnable<Integer> ci) {
         GlintRendering.SUBMITTING.pop();
     }
 
